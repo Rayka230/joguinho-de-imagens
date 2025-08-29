@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Eddsworld - A Volta de Tord</title>
+  <style>
+    body {
+      background-color: #111;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .game-box {
+      width: 600px;
+      background-color: #222;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 0 15px #000;
+    }
+    #char-img {
+      width: 300px;
+      transition: 0.3s ease;
+    }
+    #text-box {
+      margin-top: 20px;
+      background-color: #333;
+      padding: 15px;
+      border-radius: 10px;
+      min-height: 80px;
+      font-size: 18px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #444;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #666;
+    }
+  </style>
+</head>
+<body>
+
+<div class="game-box">
+  <img id="char-img" src="file:///C:/Users/RAYKATURETTASERRA/Downloads/TOM-NEUTRO.png" alt="Personagem">
+  <div id="text-box">Tom: Hã? Você por aqui? Que estranho...</div>
+  <button onclick="proximaFala()">▶ Próxima</button>
+</div>
+
+<script>
+  const falas = [
+    // PARTE 1
+    "Tom: Hã? Você por aqui? Que estranho...",
+    "Tom: Eu juro que vi um robô vermelho gigante ali atrás...",
+    "Tom: Espera... TORD?!",
+    "Tom: EU SABIAAAA!",
+    "Tord: Oi, Tom. Sentiu minha falta?",
+
+    // PARTE 2
+    "Tom: Por que voltou, seu maldito?! Acha que a gente te quer aqui?!",
+    "Tord: Não vim pedir permissão. Vim buscar... o que é meu.",
+    "Tom: O QUÊ?!",
+    "Tord: Onde está o Edd?",
+    "Tom: ...Ele saiu. Tá viajando. Longe de você.",
+    "Tord: Mentiroso. Eu sei que ele ainda tá na cidade.",
+    "Tom: Você nunca vai machucar ele de novo!",
+    "Tord: Hm... então você vai me impedir? Só você?",
+    "Tom: Eu não tô sozinho.",
+    "*Um barulho de porta se abrindo ecoa atrás de Tom...*",
+    "??? : Quem tá fazendo esse escândalo?!",
+    "*É RAYKA. Dentes afiados  Olhos castanhos brilhando de ódio.*",
+    "Tord: ...Ray?",
+    "Rayka: Vai embora, Tord... antes que eu arranque tua cara com os dentes.",
+    "Tord: Você não mudou nada... ainda me odeia?",
+    "Rayka: Não. Eu só tenho mais motivos agora.",
+    "*Os olhos dela brilham. O chão treme.*",
+    "Rayka: Se encostar nele de novo... EU TE DIVIDO AO MEIO.",
+    "FIM DA PARTE 2. 😱 CLIFFHANGER!"
+  ];
+
+  const imagens = [
+    // PARTE 1
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/TOM-NEUTRO.png", // Tom neutro
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/TOM-FALANDO.png", // Tom falando
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/TOM-CHOCADO.png", // Tom chocado
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/TOM-GRITANDO.png", // Tom gritando
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/TORD-APARECE.png", // Tord aparece
+
+    // PARTE 2
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/TOM-PUTO.png", // Tom puto
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/TORD-FRIO.png", // Tord frio
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/TOM-EM-CHOQUE.png", // Tom em choque
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/TORD-PERGUNTA.png", // Tord pergunta
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/TOM-RESPONDE.png", // Tom responde
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/TORD-ACUSA.png", // Tord acusa
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/TOM-BRAVO.png", // Tom bravo
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/TORD-DESAFIA.png", // Tord desafia
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/TOM%20FIRME.png", // Tom firme
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/TOM-SURPRESO.png", // Tom surpreso
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/PONTOS%20DE%20ITERROGA%C3%87%C3%83O.png", // ??? suspense
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/RAYKA%20APARECE.png", // Rayka aparece
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/TORD-CHOCADO.png", // Tord chocado
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/RAYKA%20APARECE.png", // Rayka ameaçadora
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/TORD-TENSO.png", // Tord tenso
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/RAYKA-RESPONDE-FRIO.png", // Rayka responde fria
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/RAYKA%20FURIOSA.png", // Rayka furiosa
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/RAYKA%20MONSTRA.png", // Rayka monstra
+    "file:///C:/Users/RAYKATURETTASERRA/Downloads/FIM.png"  // FIM
+  ];
+
+  let index = 0;
+
+  function proximaFala() {
+    index++;
+    if (index < falas.length) {
+      document.getElementById("text-box").innerText = falas[index];
+      document.getElementById("char-img").src = imagens[index];
+    } else {
+      document.getElementById("text-box").innerText = "Obrigado por jogar a demo! 🌟 Quer Parte 3? 😏";
+      document.getElementById("char-img").src = "https://i.imgur.com/hTc1X3T.png";
+    }
+  }
+</script>
+
+</body>
+</html>
